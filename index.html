@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur de l'Homme Idéal - France 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .stats-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: white;
+            text-align: center;
+        }
+
+        .population-stat {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .criteria-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .criterion {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .criterion:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .criterion h3 {
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .criterion-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            background: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .range-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .range-inputs input {
+            flex: 1;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .results {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            color: white;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .results.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .percentage {
+            font-size: 4em;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: countUp 1s ease-out;
+        }
+
+        @keyframes countUp {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .count {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+
+        .rarity {
+            font-size: 1.2em;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .breakdown {
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .breakdown h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .criteria-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💘 Calculateur de l'Homme Idéal</h1>
+        <p class="subtitle">Découvrez la rareté de vos critères en France (2025)</p>
+        
+        <div class="stats-header">
+            <div class="population-stat">25 072 000</div>
+            <div>hommes adultes en France</div>
+        </div>
+
+        <div class="criteria-section">
+            <div class="criterion">
+                <h3><span class="criterion-icon">📏</span> Taille</h3>
+                <select id="height">
+                    <option value="100">Toutes tailles</option>
+                    <option value="24.1">Moins de 170 cm</option>
+                    <option value="30.1">170-175 cm</option>
+                    <option value="24.5">175-180 cm</option>
+                    <option value="13.9">180-185 cm</option>
+                    <option value="7.4">Plus de 185 cm</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">👁️</span> Couleur des yeux</h3>
+                <select id="eyeColor">
+                    <option value="100">Toutes couleurs</option>
+                    <option value="70">Marron</option>
+                    <option value="22">Bleu</option>
+                    <option value="8">Vert/Autre</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">💁‍♂️</span> Couleur des cheveux</h3>
+                <select id="hairColor">
+                    <option value="100">Toutes couleurs</option>
+                    <option value="65">Châtain/Brun</option>
+                    <option value="13">Blond</option>
+                    <option value="13">Noir</option>
+                    <option value="6">Roux</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">🎂</span> Âge</h3>
+                <div class="range-inputs">
+                    <input type="number" id="ageMin" min="18" max="100" value="25" placeholder="Min">
+                    <span>à</span>
+                    <input type="number" id="ageMax" min="18" max="100" value="35" placeholder="Max">
+                </div>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">🎓</span> Niveau d'éducation</h3>
+                <select id="education">
+                    <option value="100">Tous niveaux</option>
+                    <option value="26.5">Bac+3 et plus</option>
+                    <option value="39.8">Bac+2 et plus</option>
+                    <option value="59.1">Bac et plus</option>
+                    <option value="23.8">CAP/BEP</option>
+                    <option value="16.7">Sans diplôme</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">💼</span> Catégorie socioprofessionnelle</h3>
+                <select id="csp">
+                    <option value="100">Toutes CSP</option>
+                    <option value="25.4">Cadres</option>
+                    <option value="23.2">Professions intermédiaires</option>
+                    <option value="11.6">Employés</option>
+                    <option value="28.2">Ouvriers</option>
+                    <option value="8.8">Indépendants</option>
+                    <option value="1.9">Agriculteurs</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">💰</span> Revenus annuels</h3>
+                <select id="income">
+                    <option value="100">Tous revenus</option>
+                    <option value="80">Plus que le SMIC (>21 600€)</option>
+                    <option value="50">Plus que la médiane (>23 870€)</option>
+                    <option value="20">Top 20% (>33 510€)</option>
+                    <option value="10">Top 10% (>46 300€)</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">💑</span> Statut relationnel</h3>
+                <select id="relationship">
+                    <option value="100">Tous statuts</option>
+                    <option value="44.4">Célibataire (jamais marié)</option>
+                    <option value="30">En couple (estimation célibataire)</option>
+                    <option value="7.3">Divorcé</option>
+                    <option value="3.0">Veuf</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">👶</span> Enfants</h3>
+                <select id="children">
+                    <option value="100">Peu importe</option>
+                    <option value="20.6">Sans enfants</option>
+                    <option value="79.4">Avec enfants</option>
+                    <option value="17">3 enfants ou plus</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">📍</span> Zone géographique</h3>
+                <select id="location">
+                    <option value="100">Toute la France</option>
+                    <option value="65">Zones urbaines</option>
+                    <option value="35">Zones rurales</option>
+                    <option value="18.8">Île-de-France</option>
+                    <option value="12.6">Auvergne-Rhône-Alpes</option>
+                    <option value="9.4">Nouvelle-Aquitaine</option>
+                    <option value="9.3">Occitanie</option>
+                    <option value="8.7">Hauts-de-France</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">🌍</span> Origine</h3>
+                <select id="origin">
+                    <option value="100">Toutes origines</option>
+                    <option value="89.3">Natifs français</option>
+                    <option value="10.6">Immigrés (toutes origines)</option>
+                    <option value="5.05">Immigrés d'Afrique</option>
+                    <option value="3.42">Immigrés d'Europe</option>
+                    <option value="1.44">Immigrés d'Asie</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">⚖️</span> IMC/Corpulence</h3>
+                <select id="bmi">
+                    <option value="100">Toutes corpulences</option>
+                    <option value="42">Poids normal (IMC 18.5-25)</option>
+                    <option value="41">Surpoids (IMC 25-30)</option>
+                    <option value="16.7">Obésité (IMC >30)</option>
+                    <option value="58">Surpoids ou obèse</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">🏃‍♂️</span> Activité physique</h3>
+                <select id="sport">
+                    <option value="100">Peu importe</option>
+                    <option value="73">Actif (recommandations OMS)</option>
+                    <option value="31">Très sportif (musculation incluse)</option>
+                    <option value="29">Inactif</option>
+                </select>
+            </div>
+
+            <div class="criterion">
+                <h3><span class="criterion-icon">🚬</span> Tabagisme</h3>
+                <select id="smoking">
+                    <option value="100">Peu importe</option>
+                    <option value="74.6">Non-fumeur</option>
+                    <option value="25.4">Fumeur quotidien</option>
+                    <option value="32">Ancien fumeur</option>
+                    <option value="36">Jamais fumé</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="calculate-btn" onclick="calculate()">✨ Calculer la probabilité</button>
+
+        <div id="results" class="results">
+            <h2>Résultats de votre recherche</h2>
+            <div class="percentage" id="percentage">0%</div>
+            <div class="count" id="count">0 hommes</div>
+            <div class="rarity" id="rarity"></div>
+            <div class="breakdown" id="breakdown"></div>
+        </div>
+
+        <div class="note">
+            <strong>📊 Note importante:</strong> Ce calculateur utilise des données statistiques officielles de l'INSEE, l'INED et Santé Publique France (2021-2025). Les pourcentages sont calculés en supposant l'indépendance des critères, ce qui peut surestimer ou sous-estimer la réalité selon les corrélations entre variables.
+        </div>
+
+        <div class="note" style="background: #f8d7da; border-color: #dc3545; color: #721c24; margin-top: 15px;">
+            <strong>💭 Réalité encore plus complexe:</strong> Ce calculateur ne prend même pas en compte les qualités émotionnelles (maturité, empathie, humour, valeurs communes), la compatibilité personnelle, les troubles de santé mentale, les handicaps, les addictions, la disponibilité émotionnelle, ou encore l'attraction mutuelle. Ces facteurs invisibles mais cruciaux diminuent drastiquement les probabilités réelles de trouver votre "homme idéal". Le cœur a ses raisons que les statistiques ignorent ! 💝
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding: 20px 0; border-top: 1px solid #e0e0e0;">
+            <p style="color: #666; font-size: 0.9em; margin-bottom: 10px;">
+                Made with ❤️ by <a href="https://eriklens.com/" target="_blank" style="color: #667eea; text-decoration: none; font-weight: bold;">Erik</a>
+            </p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <a href="https://www.linkedin.com/in/erikvallart/" target="_blank" style="color: #0077B5; text-decoration: none; font-size: 1.2em; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="https://x.com/TheErikLens" target="_blank" style="color: #000; text-decoration: none; font-size: 1.2em; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ageDistribution = {
+            '18-24': 11.5,
+            '25-34': 15.7,
+            '35-44': 16.9,
+            '45-54': 17.0,
+            '55-64': 16.9,
+            '65-74': 14.1,
+            '75+': 11.8
+        };
+
+        function getAgePercentage(minAge, maxAge) {
+            let percentage = 0;
+            
+            // Simplified calculation - would need more granular data for precision
+            if (minAge <= 24 && maxAge >= 18) percentage += ageDistribution['18-24'];
+            if (minAge <= 34 && maxAge >= 25) percentage += ageDistribution['25-34'];
+            if (minAge <= 44 && maxAge >= 35) percentage += ageDistribution['35-44'];
+            if (minAge <= 54 && maxAge >= 45) percentage += ageDistribution['45-54'];
+            if (minAge <= 64 && maxAge >= 55) percentage += ageDistribution['55-64'];
+            if (minAge <= 74 && maxAge >= 65) percentage += ageDistribution['65-74'];
+            if (maxAge >= 75) percentage += ageDistribution['75+'];
+            
+            // Rough adjustment for partial ranges
+            const totalRange = maxAge - minAge;
+            if (totalRange < 10) {
+                percentage = percentage * (totalRange / 40); // Rough scaling
+            }
+            
+            return Math.min(percentage, 100);
+        }
+
+        function calculate() {
+            const population = 25072000;
+            
+            // Get all criteria values
+            const criteria = {
+                'Taille': parseFloat(document.getElementById('height').value),
+                'Yeux': parseFloat(document.getElementById('eyeColor').value),
+                'Cheveux': parseFloat(document.getElementById('hairColor').value),
+                'Éducation': parseFloat(document.getElementById('education').value),
+                'CSP': parseFloat(document.getElementById('csp').value),
+                'Revenus': parseFloat(document.getElementById('income').value),
+                'Statut': parseFloat(document.getElementById('relationship').value),
+                'Enfants': parseFloat(document.getElementById('children').value),
+                'Zone': parseFloat(document.getElementById('location').value),
+                'Origine': parseFloat(document.getElementById('origin').value),
+                'IMC': parseFloat(document.getElementById('bmi').value),
+                'Sport': parseFloat(document.getElementById('sport').value),
+                'Tabac': parseFloat(document.getElementById('smoking').value)
+            };
+            
+            // Calculate age percentage
+            const ageMin = parseInt(document.getElementById('ageMin').value);
+            const ageMax = parseInt(document.getElementById('ageMax').value);
+            const agePercentage = getAgePercentage(ageMin, ageMax);
+            criteria['Âge'] = agePercentage;
+            
+            // Calculate combined probability
+            let combinedPercentage = 100;
+            const activeFilters = [];
+            
+            for (const [key, value] of Object.entries(criteria)) {
+                if (value < 100) {
+                    combinedPercentage *= (value / 100);
+                    activeFilters.push(`${key}: ${value}%`);
+                }
+            }
+            
+            // Calculate results
+            const matchingCount = Math.round(population * (combinedPercentage / 100));
+            
+            // Generate rarity message
+            let rarityMessage = '';
+            if (combinedPercentage >= 10) {
+                rarityMessage = "🎯 Profil relativement courant - Bonnes chances de rencontre!";
+            } else if (combinedPercentage >= 1) {
+                rarityMessage = "💎 Profil peu commun - Soyez patiente!";
+            } else if (combinedPercentage >= 0.1) {
+                rarityMessage = "🦄 Profil rare - Une perle rare!";
+            } else if (combinedPercentage >= 0.01) {
+                rarityMessage = "⭐ Profil très rare - Quasi introuvable!";
+            } else {
+                rarityMessage = "🌟 Profil extrêmement rare - Mission impossible?";
+            }
+            
+            // Generate breakdown
+            let breakdownHTML = '<h4>Détail des critères sélectionnés:</h4>';
+            if (activeFilters.length > 0) {
+                activeFilters.forEach(filter => {
+                    const [name, percent] = filter.split(': ');
+                    breakdownHTML += `<div class="breakdown-item">
+                        <span>${name}</span>
+                        <span>${percent}</span>
+                    </div>`;
+                });
+            } else {
+                breakdownHTML += '<p>Aucun critère spécifique sélectionné</p>';
+            }
+            
+            // Update results
+            document.getElementById('percentage').textContent = combinedPercentage.toFixed(4) + '%';
+            document.getElementById('count').textContent = matchingCount.toLocaleString('fr-FR') + ' hommes';
+            document.getElementById('rarity').textContent = rarityMessage;
+            document.getElementById('breakdown').innerHTML = breakdownHTML;
+            
+            // Show results with animation
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.style.display = 'block';
+            setTimeout(() => {
+                resultsDiv.classList.add('show');
+            }, 10);
+            
+            // Smooth scroll to results
+            setTimeout(() => {
+                resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Initialize with example
+        window.addEventListener('load', () => {
+            // Set some default filters for demo
+            document.getElementById('height').value = '7.4'; // >185cm
+            document.getElementById('eyeColor').value = '22'; // Blue
+            document.getElementById('education').value = '26.5'; // Bac+3
+            document.getElementById('ageMin').value = '30';
+            document.getElementById('ageMax').value = '40';
+        });
+    </script>
+</body>
+</html>
